@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IE Course Hub</title>
+
+<style>
+#landing{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#020617,#0f172a);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+z-index:9999;
+padding:20px;
+}
+
+.landing-content{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+max-width:700px;
+}
+
+.landing-content h1{
+white-space: nowrap;
+font-size:50px;
+color:#f59e0b;
+margin-bottom:20px;
+letter-spacing:2px;
+text-align:center;
+}
+
+.landing-content p{
+color:#cbd5e1;
+line-height:1.8;
+margin-bottom:30px;
+text-align:center;
+}
+
+.landing-content button{
+padding:12px 30px;
+font-size:16px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#f59e0b;
+color:black;
+font-weight:bold;
+transition:0.3s;
+}
+
+.landing-content button:hover{
+transform:scale(1.05);
+background:#fbbf24;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#020617;
+color:#e2e8f0;
+overflow:hidden;
+}
+#root{
+height:100vh;
+display:flex;
+flex-direction:column;
+}
+header{
+height:80px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 30px;
+background:#030712;
+border-bottom:1px solid #1e293b;
+}
+header h1{
+color:#f59e0b;
+font-size:40px;
+font-style:italic;
+}
+header p{
+font-size:11px;
+color:#94a3b8;
+}
+.main-layout{
+flex:1;
+display:flex;
+overflow:hidden;
+}
+nav{
+width:300px;
+background:#0f172a;
+padding:20px;
+overflow-y:auto;
+border-right:1px solid #1e293b;
+}
+nav h3{
+font-size:12px;
+color:#94a3b8;
+margin-bottom:15px;
+}
+.category-btn{
+width:100%;
+font-size:15px;
+padding:13px;
+margin-bottom:11px;
+border:none;
+border-radius:15px;
+background:#1e293b;
+color:white;
+text-align:left;
+cursor:pointer;
+transition:0.3s;
+}
+.category-btn:hover,
+.category-btn.active{
+background:#f59e0b;
+color:black;
+font-weight:bold;
+}
+main{
+flex:1;
+padding:35px;
+overflow-y:auto;
+}
+.tab-content{
+display:none;
+animation:fade .4s ease;
+}
+.tab-content.active{
+display:block;
+}
+h2{
+font-size:38px;
+margin-bottom:10px;
+}
+.title{
+font-size:13px;
+color:#94a3b8;
+margin-bottom:25px;
+}
+details{
+background:#14203b;
+padding:18px;
+border-radius:12px;
+margin-bottom:14px;
+border:1px solid #1e293b;
+}
+summary{
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+color:#f59e0b;
+}
+details p{
+margin-top:12px;
+line-height:1.8;
+color:#cbd5e1;
+}
+footer{
+height:40px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#030712;
+border-top:1px solid #1e293b;
+font-size:12px;
+color:#94a3b8;
+}
+@keyframes fade{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- 🔵 FRONT PAGE -->
+<div id="landing">
+
+  <div class="landing-content">
+    <h1>EXPLORE INDUSTRIAL ENGINEERING</h1>
+
+    <p>
+      Discover how systems, efficiency, and innovation shape Industrial Engineering.
+      Learn about careers, subjects, tools, and real-world applications in one interactive learning hub designed for students.
+    </p>
+
+    <button onclick="enterSite()">Explore</button>
+  </div>
+
+ </div>
+
+
+
+<!-- 🟡 YOUR MAIN WEBSITE STARTS HERE -->
+<div id="root" style="display:none;" class="h-screen flex flex-col overflow-hidden">
+
+  <!-- HEADER -->
+  <header>
+  
+  </header>
+
+  <!-- REST OF YOUR WEBSITE -->
+  <div class="main-layout">
+  
+  </div>
+
+
+</div>
+
+</body>
+
+<body>
+<div id="root">
+
+<header>
+<div>
+<h1>IE Course Hub</h1>
+<p>Industrial Engineering Education Portal</p>
+</div>
+
+  <!-- RIGHT SIDE (THIS IS WHAT YOU EDIT / REPLACE) -->
+  <div class="top-right">
+    <span>Optimization /</span>
+    <span>Efficiency /</span>
+    <span>Systems /</span>
+    <span>Productivity</span>
+  </div>
+
+</header>
+
+<div class="main-layout">
+
+<nav>
+<h3>CATEGORIES</h3>
+
+<button class="category-btn active" onclick="showTab('about',this)">What is IE?</button>
+<button class="category-btn" onclick="showTab('subjects',this)">Core Subjects</button>
+<button class="category-btn" onclick="showTab('careers',this)">Career Pathways</button>
+<button class="category-btn" onclick="showTab('methods',this)">Methodologies</button>
+<button class="category-btn" onclick="showTab('skills',this)">Skills Needed</button>
+<button class="category-btn" onclick="showTab('tools',this)">IE Tools & Software</button>
+<button class="category-btn" onclick="showTab('projects',this)">Student Projects</button>
+<button class="category-btn" onclick="showTab('real',this)">IE in Real Life</button>
+<button class="category-btn" onclick="showTab('ojt',this)">Internship Guide</button>
+<button class="category-btn" onclick="showTab('certs',this)">Certifications</button>
+<button class="category-btn" onclick="showTab('demand',this)">Why IE is In Demand</button>
+<button class="category-btn" onclick="showTab('success',this)">Success Stories</button>
+</nav>
+
+<main>
+
+  <section id="skills" class="tab-content">
+<h2>Skills Needed</h2>
+
+<details open>
+<summary>Important Skills</summary>
+<p>
+Industrial Engineers need a combination of technical, analytical, and soft skills to succeed in their field.
+</p>
+<ul style="margin-top:12px; line-height:1.8; color:#cbd5e1; padding-left:20px;">
+  <li>Problem-solving skills</li>
+  <li>Critical thinking</li>
+  <li>Communication skills</li>
+  <li>Leadership and teamwork</li>
+  <li>Time management</li>
+  <li>Data analysis</li>
+  <li>Microsoft Excel proficiency</li>
+  <li>Basic programming (Python/SQL)</li>
+  <li>Decision-making skills</li>
+  <li>Adaptability and continuous learning</li>
+</ul>
+</details>
+</section>
+
+<section id="tools" class="tab-content">
+<h2>IE Tools & Software</h2>
+
+<details open>
+<summary>Common Tools</summary>
+<p>
+Industrial Engineers use various software tools to analyze data, design systems, and improve processes in organizations.
+</p>
+<ul style="margin-top:12px; line-height:1.8; color:#cbd5e1; padding-left:20px;">
+  <li>Microsoft Excel</li>
+  <li>AutoCAD</li>
+  <li>Minitab</li>
+  <li>Power BI</li>
+  <li>SAP ERP</li>
+  <li>Python</li>
+  <li>SQL</li>
+  <li>Arena Simulation</li>
+  <li>SolidWorks</li>
+  <li>Primavera</li>
+</ul>
+</details>
+</section>
+
+<section id="projects" class="tab-content">
+<h2>Student Projects</h2>
+
+<details open>
+<summary>Examples</summary>
+<p>
+Industrial Engineering students often apply their knowledge through practical projects that improve systems, processes, and productivity in real or simulated environments.
+</p>
+<ul style="margin-top:12px; line-height:1.8; color:#cbd5e1; padding-left:20px;">
+  <li>Factory layout optimization</li>
+  <li>Queueing system analysis</li>
+  <li>Inventory management system design</li>
+  <li>Productivity improvement study</li>
+  <li>Time and motion study</li>
+  <li>Warehouse design optimization</li>
+  <li>Ergonomic workstation design</li>
+  <li>Simulation modeling of processes</li>
+  <li>Waste reduction (Lean project)</li>
+  <li>Production scheduling improvement</li>
+</ul>
+</details>
+</section>
+<section id="about" class="tab-content active">
+<h2>What is Industrial Engineering?</h2>
+<p class="title">Overview of the Profession</p>
+
+<details open>
+<summary>Definition</summary>
+<p>
+Industrial Engineering is a branch of engineering that focuses on designing, improving, and optimizing complex systems, processes, and organizations to make them more efficient, productive, and cost-effective. It combines knowledge from mathematics, science, engineering, and management to analyze how people, materials, machines, information, and energy work together within a system. Unlike other engineering fields that mainly focus on creating physical products, Industrial Engineering focuses on improving how work is done in industries such as manufacturing, healthcare, logistics, and services. Industrial Engineers aim to eliminate waste, reduce costs, improve quality, and increase overall efficiency using tools like operations research, process design, quality control, and systems analysis.
+</p>
+</details>
+</section>
+
+<section id="subjects" class="tab-content">
+<h2>Core Subjects</h2>
+
+<details open><summary>Operations Research</summary><p>Operations Research uses mathematical models to solve decision-making problems in business and industry. It helps optimize schedules, routes, and resources efficiently.</p></details>
+
+<details><summary>Ergonomics</summary><p>Ergonomics designs tools and workplaces that fit human needs and limitations. It improves comfort, safety, and worker performance.</p></details>
+
+<details><summary>Quality Control</summary><p>Quality Control ensures products and services meet required standards consistently. It reduces defects and increases customer satisfaction.</p></details>
+
+<details><summary>Supply Chain Management</summary><p>Supply Chain Management handles the movement of products from supplier to customer. It improves delivery speed, inventory flow, and cost efficiency.</p></details>
+
+<details><summary>Engineering Economy</summary><p>Engineering Economy compares costs and benefits of projects or investments. It helps choose financially smart engineering decisions.</p></details>
+
+<details><summary>Facilities Planning</summary><p>Facilities Planning designs layouts for factories, warehouses, and offices. Good layouts improve movement, safety, and productivity.</p></details>
+
+<details><summary>Statistics</summary><p>Statistics analyzes data for forecasting and quality improvement. It supports accurate decisions based on measurable facts.</p></details>
+
+<details><summary>Production Planning</summary><p>Production Planning schedules what to produce and when to produce it. It balances demand, machines, labor, and materials.</p></details>
+
+<details><summary>Systems Engineering</summary><p>Systems Engineering manages complex systems with many connected parts. It ensures all components work together effectively.</p></details>
+
+<details><summary>Work Study</summary><p>Work Study improves job methods and measures productivity. It helps create faster and more efficient work processes.</p></details>
+</section>
+
+<section id="careers" class="tab-content">
+<h2>Career Pathways</h2>
+
+<details open><summary>Supply Chain Analyst</summary><p>Supply Chain Analysts improve logistics systems and inventory movement. They use data to reduce delays and lower costs.</p></details>
+
+<details><summary>Operations Manager</summary><p>Operations Managers supervise daily business or factory activities. They ensure smooth workflow, efficiency, and quality performance.</p></details>
+
+<details><summary>Quality Engineer</summary><p>Quality Engineers monitor standards and solve product quality issues. They help maintain consistency and customer satisfaction.</p></details>
+
+<details><summary>Project Manager</summary><p>Project Managers lead teams to complete projects on time and within budget. They coordinate tasks, schedules, and resources.</p></details>
+
+<details><summary>Manufacturing Engineer</summary><p>Manufacturing Engineers improve production systems and machine efficiency. Their work increases output while reducing waste.</p></details>
+
+<details><summary>Data Analyst</summary><p>Data Analysts study numbers and trends to support business decisions. Industrial Engineers fit this role because of strong analytical skills.</p></details>
+
+<details><summary>Consultant</summary><p>Consultants advise companies on efficiency, productivity, and process improvement. They solve business problems using professional expertise.</p></details>
+
+<details><summary>Logistics Manager</summary><p>Logistics Managers oversee transport, warehousing, and delivery operations. They ensure products reach customers quickly and efficiently.</p></details>
+
+<details><summary>Process Engineer</summary><p>Process Engineers improve workflows and production methods. Their goal is to make operations faster, safer, and more reliable.</p></details>
+
+<details><summary>Plant Manager</summary><p>Plant Managers lead factory operations and workforce management. They focus on productivity, safety, and meeting production targets.</p></details>
+</section>
+
+<section id="methods" class="tab-content">
+<h2>Methodologies</h2>
+
+<details open><summary>Lean Manufacturing</summary><p>Lean Manufacturing removes waste and improves workflow efficiency. It focuses on creating more value with fewer resources.</p></details>
+
+<details><summary>Six Sigma</summary><p>Six Sigma uses data to reduce defects and process variation. It improves quality through structured problem-solving methods.</p></details>
+
+<details><summary>5S</summary><p>5S organizes the workplace through sorting and standardization. It creates cleaner, safer, and more productive environments.</p></details>
+
+<details><summary>Kaizen</summary><p>Kaizen promotes continuous small improvements every day. It builds a culture of teamwork and progress.</p></details>
+
+<details><summary>TQM</summary><p>Total Quality Management focuses on long-term customer satisfaction. It involves everyone in continuous improvement efforts.</p></details>
+
+<details><summary>Kanban</summary><p>Kanban is a visual system for controlling workflow. It improves task management and reduces delays.</p></details>
+
+<details><summary>Just-in-Time</summary><p>Just-in-Time delivers materials only when needed in production. It reduces storage costs and excess inventory.</p></details>
+
+<details><summary>Value Stream Mapping</summary><p>Value Stream Mapping analyzes material and information flow in processes. It helps identify waste and improvement opportunities.</p></details>
+
+<details><summary>Theory of Constraints</summary><p>Theory of Constraints improves the biggest bottleneck in a system. Fixing the constraint increases total performance.</p></details>
+
+<details><summary>Root Cause Analysis</summary><p>Root Cause Analysis identifies the real reason behind problems. It prevents issues from repeating again.</p></details>
+</section>
+
+<section id="skills" class="tab-content">
+<h2>Skills Needed</h2>
+
+<details open><summary>Important Skills</summary><p>Industrial Engineers need problem-solving, communication, leadership, and teamwork skills. Technical abilities like Excel, data analysis, and planning are also highly valuable.</p></details>
+</section>
+
+<section id="tools" class="tab-content">
+<h2>IE Tools & Software</h2>
+
+<details open><summary>Common Tools</summary><p>Industrial Engineers often use Excel, AutoCAD, Power BI, SAP, Python, and Minitab. These tools help with analysis, design, planning, and decision-making.</p></details>
+</section>
+
+<section id="projects" class="tab-content">
+<h2>Student Projects</h2>
+
+<details open><summary>Examples</summary><p>Students can create projects such as layout improvement, queue analysis, inventory systems, and productivity studies. These projects apply classroom theories to real operational problems.</p></details>
+</section>
+
+<!-- IE IN REAL LIFE -->
+<section id="real" class="tab-content">
+<h2>IE in Real Life</h2>
+
+<details open>
+<summary>Applications</summary>
+<p>
+Industrial Engineering is applied in many industries where systems, efficiency, and productivity are important.
+</p>
+
+<ul style="margin-top:12px; line-height:1.8; color:#cbd5e1; padding-left:20px;">
+  <li>Hospitals (patient flow and scheduling)</li>
+  <li>Airports (queue and logistics management)</li>
+  <li>Factories (production and assembly systems)</li>
+  <li>Fast food chains (service optimization)</li>
+  <li>Warehouses (inventory and storage systems)</li>
+  <li>Retail stores (supply and demand planning)</li>
+  <li>Delivery apps (route optimization)</li>
+  <li>Banks (process and service efficiency)</li>
+  <li>Transportation systems (traffic and routing)</li>
+  <li>Offices (workflow improvement)</li>
+</ul>
+</details>
+</section>
+
+
+<!-- INTERNSHIP GUIDE -->
+<section id="ojt" class="tab-content">
+<h2>Internship Guide</h2>
+
+<details open>
+<summary>Preparation Tips</summary>
+<p>
+Internships help Industrial Engineering students gain real-world experience and apply classroom knowledge in actual industries.
+</p>
+
+<ul style="margin-top:12px; line-height:1.8; color:#cbd5e1; padding-left:20px;">
+  <li>Prepare a professional resume</li>
+  <li>Practice interview questions</li>
+  <li>Learn Microsoft Excel and basic data tools</li>
+  <li>Improve communication skills</li>
+  <li>Research the company before applying</li>
+  <li>Be punctual and professional</li>
+  <li>Observe workplace processes carefully</li>
+  <li>Ask questions and learn actively</li>
+  <li>Document your learnings and tasks</li>
+  <li>Be open to feedback and improvement</li>
+</ul>
+</details>
+</section>
+
+
+<!-- CERTIFICATIONS -->
+<section id="certs" class="tab-content">
+<h2>Certifications</h2>
+
+<details open>
+<summary>Useful Certificates</summary>
+<p>
+Certifications help Industrial Engineers gain competitive advantage and prove technical skills in process improvement and quality management.
+</p>
+
+<ul style="margin-top:12px; line-height:1.8; color:#cbd5e1; padding-left:20px;">
+  <li>Lean Six Sigma Yellow Belt</li>
+  <li>Lean Six Sigma Green Belt</li>
+  <li>Lean Six Sigma Black Belt</li>
+  <li>Project Management Professional (PMP)</li>
+  <li>ISO Quality Management Certification</li>
+  <li>OSHA Safety Training</li>
+  <li>Supply Chain Management Certification</li>
+  <li>Data Analytics Certification</li>
+  <li>Microsoft Excel Certification</li>
+  <li>Operations Management Certification</li>
+</ul>
+</details>
+</section>
+
+<section id="demand" class="tab-content">
+<h2>Why IE is In Demand</h2>
+
+<details open><summary>Reason</summary><p>Industrial Engineers are in demand because they play a key role in improving efficiency, productivity, and cost-effectiveness across almost every industry, including manufacturing, healthcare, logistics, technology, and services. As organizations face increasing pressure to operate faster and more competitively, Industrial Engineers are needed to analyze systems, eliminate waste, optimize processes, and make data-driven decisions that improve overall performance. Their skills in operations research, supply chain management, quality control, and systems optimization make them highly versatile and valuable in both traditional industries and modern, technology-driven environments. With the rise of automation, digital transformation, and global supply chain complexity, the demand for professionals who can design and manage efficient systems continues to grow steadily worldwide, including in countries like the Philippines.</p></details>
+</section>
+
+<section id="success" class="tab-content">
+<h2>Success Stories</h2>
+
+<details open><summary>Career Growth</summary><p>Many Industrial Engineers become managers, directors, consultants, and business owners. Their versatile skills open doors to leadership opportunities.</p></details>
+</section>
+
+</main>
+</div>
+
+<footer>
+IE Course Hub | April 2026
+</footer>
+
+</div>
+
+<script>
+function enterSite(){
+
+  document.getElementById("landing").style.display = "none";
+
+  document.getElementById("root").classList.remove("hidden");
+}
+  
+function showTab(tabId,btn){
+document.querySelectorAll('.tab-content').forEach(tab=>{
+tab.classList.remove('active');
+});
+document.getElementById(tabId).classList.add('active');
+
+document.querySelectorAll('.category-btn').forEach(button=>{
+button.classList.remove('active');
+});
+btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
